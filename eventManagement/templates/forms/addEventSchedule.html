@@ -1,0 +1,7 @@
+<div class="modal-body">
+    <form method="post">
+        {% csrf_token %}
+        {{ inlineEventScheduleForm.as_p }}
+        <input type="submit" value="Add Event Schedule">
+    </form>
+</div>

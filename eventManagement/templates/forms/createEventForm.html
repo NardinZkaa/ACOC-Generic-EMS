@@ -1,0 +1,8 @@
+<div class="modal-body">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        {{ inlineEventScheduleForm.as_p }}
+        <input type="submit" value="Create Event">
+    </form>
+</div>

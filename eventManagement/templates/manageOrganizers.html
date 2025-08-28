@@ -1,0 +1,428 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Organizer Assignment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/organize.css' %}">
+</head>
+<body>
+    <div class="container">
+
+            
+                <div class="event-selector">
+                    <i class="fas fa-calendar-alt"></i>
+                    <select id="eventSelect">
+                        <option value="">Select an event...</option>
+                        <option value="tech-summit" selected>Global Tech Summit 2023</option>
+                        <option value="marketing-con">Marketing World Conference</option>
+                        <option value="leadership">Leadership Forum</option>
+                        <option value="startup-meet">Startup Investor Meetup</option>
+                    </select>
+                </div>
+            
+
+        
+        <div class="stats-grid">
+            <div class="stat-card total-organizers">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-value">24</div>
+                <div class="stat-label">Total Organizers</div>
+            </div>
+            
+            <div class="stat-card assigned-count">
+                <div class="stat-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stat-value">8</div>
+                <div class="stat-label">Assigned to Event</div>
+            </div>
+            
+            <div class="stat-card available">
+                <div class="stat-icon">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+                <div class="stat-value">16</div>
+                <div class="stat-label">Available Organizers</div>
+            </div>
+            
+            <div class="stat-card roles">
+                <div class="stat-icon">
+                    <i class="fas fa-tag"></i>
+                </div>
+                <div class="stat-value">5</div>
+                <div class="stat-label">Different Roles</div>
+            </div>
+        </div>
+        
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-user-plus"></i>
+                        Available Organizers
+                    </h2>
+                    <div class="card-actions">
+                        <button class="action-btn" title="Refresh">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button class="action-btn" title="Filter">
+                            <i class="fas fa-filter"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="organizer-list">
+                    <div class="organizer-item">
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Organizer" class="organizer-photo">
+                        <div class="organizer-info">
+                            <div class="organizer-name">Jennifer Parker</div>
+                            <div class="organizer-role">Event Manager</div>
+                        </div>
+                        <div class="organizer-assign">
+                            <select class="role-select">
+                                <option>Select Role</option>
+                                <option>Venue Coordinator</option>
+                                <option>Registration Manager</option>
+                                <option>Speaker Liaison</option>
+                                <option>Logistics Coordinator</option>
+                            </select>
+                            <button class="assign-btn">Assign</button>
+                        </div>
+                    </div>
+                    
+                    <div class="organizer-item">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Organizer" class="organizer-photo">
+                        <div class="organizer-info">
+                            <div class="organizer-name">David Wilson</div>
+                            <div class="organizer-role">Marketing Specialist</div>
+                        </div>
+                        <div class="organizer-assign">
+                            <select class="role-select">
+                                <option>Select Role</option>
+                                <option>Venue Coordinator</option>
+                                <option>Registration Manager</option>
+                                <option>Speaker Liaison</option>
+                                <option>Logistics Coordinator</option>
+                            </select>
+                            <button class="assign-btn">Assign</button>
+                        </div>
+                    </div>
+                    
+                    <div class="organizer-item">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="Organizer" class="organizer-photo">
+                        <div class="organizer-info">
+                            <div class="organizer-name">Sophia Martinez</div>
+                            <div class="organizer-role">Operations Manager</div>
+                        </div>
+                        <div class="organizer-assign">
+                            <select class="role-select">
+                                <option>Select Role</option>
+                                <option>Venue Coordinator</option>
+                                <option>Registration Manager</option>
+                                <option>Speaker Liaison</option>
+                                <option>Logistics Coordinator</option>
+                            </select>
+                            <button class="assign-btn">Assign</button>
+                        </div>
+                    </div>
+                    
+                    <div class="organizer-item">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Organizer" class="organizer-photo">
+                        <div class="organizer-info">
+                            <div class="organizer-name">Robert Johnson</div>
+                            <div class="organizer-role">AV Technician</div>
+                        </div>
+                        <div class="organizer-assign">
+                            <select class="role-select">
+                                <option>Select Role</option>
+                                <option>Venue Coordinator</option>
+                                <option>Registration Manager</option>
+                                <option>Speaker Liaison</option>
+                                <option>Logistics Coordinator</option>
+                            </select>
+                            <button class="assign-btn">Assign</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-tasks"></i>
+                        Assigned Organizers
+                    </h2>
+                    <div class="card-actions">
+                        <button class="action-btn" title="Add New" id="addOrganizerBtn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="assigned-organizers">
+                    <div class="assigned-card">
+                        <div class="assigned-header">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Organizer" class="assigned-photo">
+                            <div class="assigned-details">
+                                <h3>Sarah Johnson</h3>
+                                <p>sarah.johnson@example.com</p>
+                            </div>
+                        </div>
+                        <div class="assigned-role">Event Lead</div>
+                        <div class="assigned-responsibilities">
+                            <ul class="responsibilities-list">
+                                <li><i class="fas fa-check-circle"></i> Overall event coordination</li>
+                                <li><i class="fas fa-check-circle"></i> Budget management</li>
+                                <li><i class="fas fa-check-circle"></i> Team supervision</li>
+                            </ul>
+                        </div>
+                        <div class="assigned-actions">
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                            <button class="edit-btn">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="assigned-card">
+                        <div class="assigned-header">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Organizer" class="assigned-photo">
+                            <div class="assigned-details">
+                                <h3>Michael Chen</h3>
+                                <p>michael.chen@example.com</p>
+                            </div>
+                        </div>
+                        <div class="assigned-role">Registration Manager</div>
+                        <div class="assigned-responsibilities">
+                            <ul class="responsibilities-list">
+                                <li><i class="fas fa-check-circle"></i> Attendee check-in</li>
+                                <li><i class="fas fa-check-circle"></i> Badge distribution</li>
+                                <li><i class="fas fa-check-circle"></i> Registration desk setup</li>
+                            </ul>
+                        </div>
+                        <div class="assigned-actions">
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                            <button class="edit-btn">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="assigned-card">
+                        <div class="assigned-header">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Organizer" class="assigned-photo">
+                            <div class="assigned-details">
+                                <h3>Emma Davis</h3>
+                                <p>emma.davis@example.com</p>
+                            </div>
+                        </div>
+                        <div class="assigned-role">Speaker Liaison</div>
+                        <div class="assigned-responsibilities">
+                            <ul class="responsibilities-list">
+                                <li><i class="fas fa-check-circle"></i> Speaker coordination</li>
+                                <li><i class="fas fa-check-circle"></i> Presentation support</li>
+                                <li><i class="fas fa-check-circle"></i> Green room management</li>
+                            </ul>
+                        </div>
+                        <div class="assigned-actions">
+                            <button class="remove-btn">
+                                <i class="fas fa-times"></i> Remove
+                            </button>
+                            <button class="edit-btn">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Organizer Modal -->
+    <div class="modal" id="addOrganizerModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 class="modal-title">Add New Organizer</h2>
+            
+            <div class="form-group">
+                <label for="organizerName">Organizer Name</label>
+                <input type="text" id="organizerName" placeholder="Enter organizer name">
+            </div>
+            
+            <div class="form-group">
+                <label for="organizerEmail">Email Address</label>
+                <input type="email" id="organizerEmail" placeholder="Enter email address">
+            </div>
+            
+            <div class="form-group">
+                <label for="organizerRole">Role</label>
+                <select id="organizerRole">
+                    <option value="">Select a role</option>
+                    <option value="event-lead">Event Lead</option>
+                    <option value="registration">Registration Manager</option>
+                    <option value="speaker-liaison">Speaker Liaison</option>
+                    <option value="venue">Venue Coordinator</option>
+                    <option value="logistics">Logistics Coordinator</option>
+                    <option value="av">AV Technician</option>
+                    <option value="marketing">Marketing Coordinator</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="organizerResponsibilities">Responsibilities</label>
+                <textarea id="organizerResponsibilities" placeholder="List the responsibilities for this organizer"></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <button class="btn btn-outline">Cancel</button>
+                <button class="btn btn-primary">Add Organizer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functionality
+        const addOrganizerBtn = document.getElementById('addOrganizerBtn');
+        const addOrganizerModal = document.getElementById('addOrganizerModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        addOrganizerBtn.addEventListener('click', () => {
+            addOrganizerModal.classList.add('active');
+        });
+        
+        closeModal.addEventListener('click', () => {
+            addOrganizerModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        addOrganizerModal.addEventListener('click', (e) => {
+            if (e.target === addOrganizerModal) {
+                addOrganizerModal.classList.remove('active');
+            }
+        });
+        
+        // Assign button functionality
+        const assignButtons = document.querySelectorAll('.assign-btn');
+        assignButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const organizerItem = this.closest('.organizer-item');
+                const roleSelect = organizerItem.querySelector('.role-select');
+                const role = roleSelect.value;
+                
+                if (role === 'Select Role') {
+                    alert('Please select a role for this organizer');
+                    return;
+                }
+                
+                const organizerName = organizerItem.querySelector('.organizer-name').textContent;
+                alert(`Assigned ${organizerName} as ${role}`);
+                
+                // In a real app, this would make an API call to assign the organizer
+                organizerItem.style.opacity = '0.5';
+                setTimeout(() => {
+                    organizerItem.remove();
+                }, 300);
+            });
+        });
+        
+        // Remove organizer functionality
+        const removeButtons = document.querySelectorAll('.remove-btn');
+        removeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.assigned-card');
+                const organizerName = card.querySelector('h3').textContent;
+                
+                if (confirm(`Are you sure you want to remove ${organizerName} from this event?`)) {
+                    card.style.opacity = '0.5';
+                    setTimeout(() => {
+                        card.remove();
+                    }, 300);
+                }
+            });
+        });
+        
+        // Event selector functionality
+        const eventSelect = document.getElementById('eventSelect');
+        eventSelect.addEventListener('change', function() {
+            const eventName = this.options[this.selectedIndex].text;
+            document.querySelector('.page-title').textContent = `Organizer Assignment - ${eventName}`;
+            
+            // In a real app, this would load the organizers for the selected event
+            document.querySelector('.organizer-list').innerHTML = '<div style="padding: 30px; text-align: center; color: #7f8c8d;"><i class="fas fa-spinner fa-spin" style="font-size: 24px; margin-bottom: 15px;"></i><p>Loading organizers...</p></div>';
+            
+            setTimeout(() => {
+                // Simulate loading organizers
+                document.querySelector('.organizer-list').innerHTML = `
+                    <div class="organizer-item">
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Organizer" class="organizer-photo">
+                        <div class="organizer-info">
+                            <div class="organizer-name">Jennifer Parker</div>
+                            <div class="organizer-role">Event Manager</div>
+                        </div>
+                        <div class="organizer-assign">
+                            <select class="role-select">
+                                <option>Select Role</option>
+                                <option>Venue Coordinator</option>
+                                <option>Registration Manager</option>
+                                <option>Speaker Liaison</option>
+                                <option>Logistics Coordinator</option>
+                            </select>
+                            <button class="assign-btn">Assign</button>
+                        </div>
+                    </div>
+                    
+                    <div class="organizer-item">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Organizer" class="organizer-photo">
+                        <div class="organizer-info">
+                            <div class="organizer-name">David Wilson</div>
+                            <div class="organizer-role">Marketing Specialist</div>
+                        </div>
+                        <div class="organizer-assign">
+                            <select class="role-select">
+                                <option>Select Role</option>
+                                <option>Venue Coordinator</option>
+                                <option>Registration Manager</option>
+                                <option>Speaker Liaison</option>
+                                <option>Logistics Coordinator</option>
+                            </select>
+                            <button class="assign-btn">Assign</button>
+                        </div>
+                    </div>
+                `;
+                
+                // Reattach event listeners to new buttons
+                document.querySelectorAll('.assign-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const organizerItem = this.closest('.organizer-item');
+                        const roleSelect = organizerItem.querySelector('.role-select');
+                        const role = roleSelect.value;
+                        
+                        if (role === 'Select Role') {
+                            alert('Please select a role for this organizer');
+                            return;
+                        }
+                        
+                        const organizerName = organizerItem.querySelector('.organizer-name').textContent;
+                        alert(`Assigned ${organizerName} as ${role}`);
+                        
+                        organizerItem.style.opacity = '0.5';
+                        setTimeout(() => {
+                            organizerItem.remove();
+                        }, 300);
+                    });
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+{% endblock %}

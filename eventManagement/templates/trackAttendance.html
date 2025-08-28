@@ -1,0 +1,79 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/eventDetail.css' %}">
+</head>
+<body>
+
+
+    
+<div class="container">
+        <div class="event-header">
+            <a href="{% url 'home_page' %}" class="back-arrow">
+                <i class="fas fa-arrow-left"></i> Home
+            </a>
+            <br>
+            <h2>Attendance Tracking for {{invitation.event.eventName}}</h2>
+        </div>
+                
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <div class="tab active" data-tab="overview">Qr code scanner</div>
+                <div class="tab" data-tab="schedule">Attendance Registration Form</div>
+            </div>
+            
+            <div class="tab-content active" id="overview">
+                {% include 'scan.html' %}
+            </div>
+            
+            <div class="tab-content" id="schedule">
+                <h2 class="section-title">Event Schedule</h2>
+                {% include 'eventAttendance.html' %}
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+
+    // Tab functionality with proper content preservation
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    // Store original content for each tab
+    const originalContent = {};
+    tabContents.forEach(content => {
+        originalContent[content.id] = content.innerHTML;
+    });
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const tabId = this.getAttribute('data-tab');
+            
+            // Remove active class from all tabs and contents
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            this.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+            
+            // Show loading state
+            const content = document.getElementById(tabId);
+            content.innerHTML = '<div style="padding: 50px; text-align: center; color: #7f8c8d;"><i class="fas fa-spinner fa-spin" style="font-size: 30px; margin-bottom: 20px;"></i><p>Loading content...</p></div>';
+            
+            // Simulate loading delay and restore original content
+            setTimeout(() => {
+                content.innerHTML = originalContent[tabId];
+            }, 500);
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+
+    
+    .event-info {
+        flex: 1;
+    }
+    
+    .event-title {
+        font-size: 32px;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+    
+    .event-date {
+        font-size: 18px;
+        color: #4a6491;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .header-stats {
+        display: flex;
+        gap: 20px;
+        background: #f0f4f8;
+        padding: 15px 25px;
+        border-radius: 12px;
+    }
+    
+    .stat-item {
+        text-align: center;
+        min-width: 120px;
+    }
+    
+    .stat-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+    
+    .stat-label {
+        font-size: 14px;
+        color: #7f8c8d;
+    }
+    
+    .controls-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .search-container {
+        flex: 1;
+        min-width: 300px;
+        position: relative;
+    }
+    
+    .search-container i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #7f8c8d;
+    }
+    
+    .search-input {
+        width: 100%;
+        padding: 14px 20px 14px 45px;
+        border: 2px solid #e4edf9;
+        border-radius: 50px;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+        border-color: #4a6491;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(74, 100, 145, 0.2);
+    }
+    
+    .filters {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .filter-label {
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #2c3e50;
+        font-size: 14px;
+    }
+    
+    .filter-select {
+        padding: 12px 15px;
+        border: 2px solid #e4edf9;
+        border-radius: 8px;
+        background: white;
+        min-width: 180px;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+    }
+    
+
+    
+    
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #4a6491;
+        color: #4a6491;
+    }
+    
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .attendees-container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+    }
+    
+    .section-title {
+        font-size: 24px;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .stats-summary {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+    
+    .stat-card {
+        flex: 1;
+        min-width: 200px;
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+    
+    .total-attendees .stat-icon { background: #e1f0fa; color: #3498db; }
+    .checked-in .stat-icon { background: #e6f7e9; color: #28a745; }
+    .vip .stat-icon { background: #fef5e7; color: #e67e22; }
+    .speakers .stat-icon { background: #fae6e8; color: #e74c3c; }
+    
+    .stat-text h3 {
+        font-size: 28px;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    
+    .stat-text p {
+        color: #7f8c8d;
+        font-size: 16px;
+    }
+    
+    .attendees-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    
+    .attendees-table th {
+        background: #fafafa;
+        padding: 16px;
+        text-align: left;
+        color: #2c3e50;
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+    }
+    
+    .attendees-table td {
+        padding: 16px;
+        border-bottom: 1px solid #f0f4f8;
+        color: #555;
+    }
+    
+    .attendees-table tr:hover {
+        background: #f8f9fa;
+    }
+    
+    .attendee-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .attendee-photo {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e4edf9;
+    }
+    
+    .attendee-name {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    
+    .attendee-company {
+        font-size: 14px;
+        color: #7f8c8d;
+    }
+    
+    .badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+        display: inline-block;
+    }
+    
+    .status-checked-in {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .status-not-checked {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .ticket-vip {
+        background: #fef5e7;
+        color: #e67e22;
+    }
+    
+    .ticket-standard {
+        background: #e1f0fa;
+        color: #3498db;
+    }
+    
+    .action-cell {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 16px;
+    }
+    
+    .view-btn {
+        background: #e4edf9;
+        color: #4a6491;
+    }
+    
+    .view-btn:hover {
+        background: #d5e3f6;
+        transform: translateY(-3px);
+    }
+    
+    .message-btn {
+        background: #e6f7e9;
+        color: #28a745;
+    }
+    
+    .message-btn:hover {
+        background: #d4edda;
+        transform: translateY(-3px);
+    }
+    
+    .delete-btn {
+        background: #fae6e8;
+        color: #e74c3c;
+    }
+    
+    .delete-btn:hover {
+        background: #f8d7da;
+        transform: translateY(-3px);
+    }
+    
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+    }
+    
+    .page-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e4edf9;
+        color: #4a6491;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    
+    .page-btn.active {
+        background: #4a6491;
+        color: white;
+    }
+    
+    .page-btn:hover:not(.active) {
+        background: #d5e3f6;
+        transform: translateY(-3px);
+    }
+    
+    .chart-container {
+        margin-top: 40px;
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+    
+    .chart-title {
+        font-size: 20px;
+        color: #2c3e50;
+    }
+    
+    .chart-actions {
+        display: flex;
+        gap: 10px;
+    }
+    
+    @media (max-width: 1100px) {
+        .stats-summary {
+            gap: 15px;
+        }
+    }
+    
+    @media (max-width: 900px) {
+        .header-stats {
+            width: 100%;
+            justify-content: space-around;
+        }
+        
+        .controls-row {
+            flex-direction: column;
+        }
+        
+        .filters {
+            width: 100%;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .stat-card {
+            min-width: 100%;
+        }
+        
+        .attendees-table {
+            display: block;
+            overflow-x: auto;
+        }
+    }
+

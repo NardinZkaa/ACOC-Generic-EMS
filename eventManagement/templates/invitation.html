@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Invitation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <link rel="stylesheet" href="{% static 'css/invitation.css' %}">
+</head>
+<body>
+    <div class="invitation-card">
+        <div class="header-section">
+            <div class="header-overlay"></div>
+            <div class="header-content">
+                
+                <h1 class="event-title">{{invitation.event.eventName}}</h1>
+                <div class="personal-greeting">
+                    <i class="fas fa-star"></i> 
+                    Invitation for: <span id="attendeeName">{{invitation.eventAttendee.attendeeName}}</span>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-section">
+            <div class="event-details">
+                <h2 class="section-title">Event Details</h2>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Date & Time</h3>
+                        {% for time in invitation.event.eventschedule_set.all %}
+                        <p>{{time.dateTime}}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Venue</h3>
+                        <p>{{invitation.event.location}}</p>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="detail-content">
+                        <h3>Ticket Type</h3>
+                        <p>{{invitation.ticketType}}</p>
+                    </div>
+                </div>
+                
+
+                
+                <div class="event-description">
+                    <p>{{invitation.event.eventDescription}}</p>
+                </div>
+            </div>
+            
+            <div class="ticket-section">
+                <h2 class="ticket-title">Your Digital Ticket</h2>
+                <div class="qr-container">
+                    <div id="qrcode">
+                        <img src="{{ invitation.attendeeQrCodeImage.url }}" alt="">
+
+                    </div>
+                </div>
+                <div class="ticket-number">Ticket ID: <span id="ticketId">{{invitation.ticketId}}</span></div>
+                <p class="ticket-instructions">
+                    <i class="fas fa-info-circle"></i> Present this QR code at registration for quick check-in.<br><br>
+                    This ticket is registered to: <strong id="ticketName">{{invitation.eventAttendee.attendeeName}}</strong>
+                </p>
+            </div>
+        </div>
+        
+
+    </div>
+
+    <script>
+        // Simulate backend data - in a real app this would come from your database
+     
+        // Populate attendee data
+        document.getElementById('attendeeName').textContent = attendeeData.name;
+        document.getElementById('ticketName').textContent = attendeeData.name;
+        document.getElementById('ticketId').textContent = attendeeData.ticketId;
+        
+        // Generate QR Code
+        const qrcode = new QRCode(document.getElementById("qrcode"), {
+            text: attendeeData.qrData,
+            width: 160,
+            height: 160,
+            colorDark: "#2c3e50",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+        
+        // Animation effect for the personal greeting
+        const greeting = document.querySelector('.personal-greeting');
+        setTimeout(() => {
+            greeting.style.animation = 'pulse 2s infinite';
+        }, 1000);
+    </script>
+</body>
+</html>

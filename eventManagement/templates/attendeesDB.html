@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Attendees Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{% static 'css/attendeesDB.css' %}">
+</head>
+<body>
+    <div class="container">
+
+        <br>
+        <br>
+        <div class="controls-container">
+            <div class="controls-row">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Search attendees by name, email or company...">
+                </div>
+
+            </div>
+            <div class="controls-row">
+                <div class="action-buttons">
+                    <button class="btn btn-primary-attendee">
+                        <i class="fas fa-plus"></i> Add Attendee
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-file-export"></i> Export to CSV
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-print"></i> Print List
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+
+            
+            <table class="attendees-table">
+                <thead>
+                    <tr>
+                        <th>Attendee</th>
+                        <th>Job Title</th>
+                        <th>Phone Number</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attendee in attendees %}
+                            <tr>
+                                <td>
+                                    <div class="attendee-info">
+                                        <div>
+                                            <div class="attendee-name">{{attendee.attendeeName}}</div>
+                                            
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><div class="attendee-company">{{attendee.attendeeJob}}</div></td>
+                                <td>{{attendee.attendeePhoneNumber}}</td>
+
+                                <td class="action-cell">
+                                    <div class="icon-btn view-btn" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <div class="icon-btn message-btn" title="Send Message">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="icon-btn delete-btn" title="Remove">
+                                        <i class="fas fa-trash"></i>
+                                    </div>
+                                </td>
+                            </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div class="pagination">
+                <div class="page-btn active">1</div>
+                <div class="page-btn">2</div>
+                <div class="page-btn">3</div>
+                <div class="page-btn">4</div>
+                <div class="page-btn">5</div>
+                <div class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            <br>
+            <br>
+            <br>
+            
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('ticketChart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['VIP Pass', 'Premium Pass', 'Standard Pass', 'Speaker Pass', 'Student Pass'],
+                    datasets: [{
+                        data: [214, 345, 512, 42, 135],
+                        backgroundColor: [
+                            '#3498db',
+                            '#2ecc71',
+                            '#e67e22',
+                            '#9b59b6',
+                            '#f1c40f'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const rows = document.querySelectorAll('.attendees-table tbody tr');
+                
+                rows.forEach(row => {
+                    const name = row.querySelector('.attendee-name').textContent.toLowerCase();
+                    const email = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                    const company = row.querySelector('.attendee-company').textContent.toLowerCase();
+                    
+                    if (name.includes(searchTerm) || email.includes(searchTerm) || company.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Pagination
+            const pageButtons = document.querySelectorAll('.page-btn');
+            pageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    pageButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Action buttons
+            const viewButtons = document.querySelectorAll('.view-btn');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const name = row.querySelector('.attendee-name').textContent;
+                    alert(`View details for ${name}`);
+                });
+            });
+            
+            const messageButtons = document.querySelectorAll('.message-btn');
+            messageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const name = row.querySelector('.attendee-name').textContent;
+                    alert(`Send message to ${name}`);
+                });
+            });
+            
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const name = row.querySelector('.attendee-name').textContent;
+                    
+                    if (confirm(`Are you sure you want to remove ${name} from the event?`)) {
+                        row.style.opacity = '0.5';
+                        setTimeout(() => {
+                            row.remove();
+                        }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+{% endblock %}

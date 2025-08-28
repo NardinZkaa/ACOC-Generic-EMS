@@ -1,0 +1,174 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/eventDetail.css' %}">
+</head>
+<body>
+
+
+    
+<div class="container">
+        <div class="event-header">
+            <a href="{% url 'home_page' %}" class="back-arrow">
+                <i class="fas fa-arrow-left"></i> Home
+            </a>
+            <br>
+            <br>
+            <div class="header-overlay"></div>
+            <div class="header-content">
+                <span class="event-category">{{event.eventType}}</span>
+                <h1 class="event-title">{{event.eventName}}</h1>
+                
+                <div class="event-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>{{event.eventStartDate}} till  {{event.eventEndDate}}</span>
+                    </div>
+
+                    <div class="meta-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>{{event.location}}</span>
+                    </div>
+                </div>
+                
+                <p class="event-description">
+                    {{event.eventDescription}}
+                </p>
+                
+            </div>
+
+        </div>
+                
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <div class="tab active" data-tab="overview">Banner</div>
+                <div class="tab" data-tab="schedule">Schedule</div>
+                <div class="tab" data-tab="speakers">Attendees</div>
+                <div class="tab" data-tab="materials">Materials</div>
+                <div class="tab" data-tab="mom">MoM</div>
+            </div>
+            
+            <div class="tab-content active" id="overview">
+                {% include 'eventBanners.html' %}
+            </div>
+            
+            <div class="tab-content" id="schedule">
+                <h2 class="section-title">Event Schedule</h2>
+                {% include 'eventSchedule.html' %}
+            </div>
+            
+            <div class="tab-content" id="speakers">
+                <h2 class="section-title"> Event Attendees <h2>    
+                {% include 'eventAttendees.html' %}
+            </div>
+            
+            <div class="tab-content" id="location">
+                <h2 class="section-title">Event Location</h2>
+                
+                <div class="location-card">
+                    <div class="location-map">
+                        <!-- In a real implementation, this would be an embedded Google Map -->
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #ddd; color: #555;">
+                            [Map of San Francisco Convention Center]
+                        </div>
+                    </div>
+                    <div class="location-details">
+                        <h3 class="location-title">San Francisco Convention Center</h3>
+                        <p class="location-address">
+                            747 Howard St<br>
+                            San Francisco, CA 94103<br>
+                            United States
+                        </p>
+                        
+                        <div style="margin-top: 30px;">
+                            <a href="#" style="display: inline-block; padding: 12px 25px; background: #4a6491; color: white; border-radius: 50px; text-decoration: none; font-weight: 600;">
+                                <i class="fas fa-directions"></i> Get Directions
+                            </a>
+                        </div>
+                        
+                        <ul class="location-features">
+                            <li>
+                                <i class="fas fa-wifi"></i>
+                                <span>Free high-speed WiFi</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-utensils"></i>
+                                <span>On-site dining options</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-parking"></i>
+                                <span>Paid parking available</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-wheelchair"></i>
+                                <span>Wheelchair accessible</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h3 class="section-title" style="margin-top: 40px;">Transportation</h3>
+                <p style="margin-top: 15px; color: #555; line-height: 1.7;">
+                    The San Francisco Convention Center is easily accessible by public transportation. The closest BART station is Powell Street (0.3 miles away). Multiple Muni bus and streetcar lines serve the area. For those driving, parking is available at the Moscone Center Garage (255 3rd St) and other nearby garages.
+                </p>
+                
+                <h3 class="section-title" style="margin-top: 40px;">Accommodations</h3>
+                <p style="margin-top: 15px; color: #555; line-height: 1.7;">
+                    We have partnered with several nearby hotels to offer discounted rates for conference attendees. Recommended hotels include the Marriott Marquis San Francisco (0.1 miles), Hilton San Francisco Union Square (0.3 miles), and Hyatt Regency San Francisco (0.4 miles).
+                </p>
+            </div>
+            
+            <div class="tab-content" id="materials">
+                <h2 class="section-title">Event Materials</h2>
+                <!-- {% include 'eventMaterials.html' %} -->
+
+            </div>
+            <div class="tab-content" id="mom">
+                {% include 'forms/MOMForm.html' %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+    // Tab functionality with proper content preservation
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    // Store original content for each tab
+    const originalContent = {};
+    tabContents.forEach(content => {
+        originalContent[content.id] = content.innerHTML;
+    });
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const tabId = this.getAttribute('data-tab');
+            
+            // Remove active class from all tabs and contents
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            this.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+            
+            // Show loading state
+            const content = document.getElementById(tabId);
+            content.innerHTML = '<div style="padding: 50px; text-align: center; color: #7f8c8d;"><i class="fas fa-spinner fa-spin" style="font-size: 30px; margin-bottom: 20px;"></i><p>Loading content...</p></div>';
+            
+            // Simulate loading delay and restore original content
+            setTimeout(() => {
+                content.innerHTML = originalContent[tabId];
+            }, 500);
+        });
+    });
+</script>
+</body>
+</html>

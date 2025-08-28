@@ -1,0 +1,416 @@
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+        background: #fff;
+        min-height: 100vh;
+        padding: 20px;
+        color: #333;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .logo i {
+        font-size: 32px;
+        color: #4a6491;
+    }
+    
+    .logo h1 {
+        font-size: 28px;
+        background: linear-gradient(to right, #1a2a6c, #b21f1f);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    
+    .event-selector {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+    
+    .event-selector select {
+        padding: 12px 20px;
+        border-radius: 30px;
+        border: 2px solid #4a6491;
+        background: white;
+        font-size: 16px;
+        min-width: 250px;
+    }
+    
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #f0f4f8;
+        padding: 10px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .user-profile:hover {
+        background: #e4edf9;
+        transform: translateY(-2px);
+    }
+    
+    .user-profile img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .main-content {
+        display: flex;
+        gap: 30px;
+        margin-top: 20px;
+    }
+    
+    .scanner-section {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .section-title {
+        font-size: 24px;
+        color: #2c3e50;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #4a6491;
+    }
+    
+    .scanner-container {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    #video {
+        width: 100%;
+        background: #000;
+        display: block;
+    }
+    
+    .scanner-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+    
+    .scanner-frame {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 70%;
+        height: 70%;
+        transform: translate(-50%, -50%);
+        border: 3px solid #4a6491;
+        box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.5);
+        border-radius: 10px;
+    }
+    
+    .scan-line {
+        position: absolute;
+        top: 10%;
+        left: 10%;
+        width: 80%;
+        height: 4px;
+        background: #4a6491;
+        animation: scan 2.5s infinite linear;
+        box-shadow: 0 0 10px rgba(74, 100, 145, 0.8);
+    }
+    
+    @keyframes scan {
+        0% { top: 10%; }
+        50% { top: 90%; }
+        100% { top: 10%; }
+    }
+    
+    .scanner-controls {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+    }
+    
+    .btn {
+        padding: 15px 30px;
+        border-radius: 50px;
+        border: none;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(to right, #4a6491, #2c3e50);
+        color: white;
+        box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(44, 62, 80, 0.4);
+    }
+    
+    .btn-outline {
+        background: transparent;
+        border: 2px solid #4a6491;
+        color: #4a6491;
+    }
+    
+    .btn-outline:hover {
+        background: #f0f4f8;
+    }
+    
+    .results-section {
+        width: 350px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .attendee-info {
+        text-align: center;
+        padding: 20px 0;
+    }
+    
+    .attendee-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #e4edf9;
+        margin: 0 auto 20px;
+    }
+    
+    .attendee-name {
+        font-size: 26px;
+        color: #2c3e50;
+        margin-bottom: 5px;
+    }
+    
+    .attendee-company {
+        font-size: 18px;
+        color: #4a6491;
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+    
+    .info-card {
+        background: #f0f4f8;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #dde4ec;
+    }
+    
+    .info-row:last-child {
+        border-bottom: none;
+    }
+    
+    .info-label {
+        color: #7f8c8d;
+        font-weight: 500;
+    }
+    
+    .info-value {
+        color: #2c3e50;
+        font-weight: 600;
+        text-align: right;
+    }
+    
+    .status-indicator {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    
+    .status-checked-in {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .status-not-checked-in {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 25px;
+    }
+    
+    .action-btn {
+        flex: 1;
+        padding: 15px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .checkin-btn {
+        background: linear-gradient(to right, #28a745, #218838);
+        color: white;
+    }
+    
+    .checkin-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    }
+    
+    .details-btn {
+        background: #e9ecef;
+        color: #495057;
+    }
+    
+    .details-btn:hover {
+        background: #dee2e6;
+    }
+    
+    .recent-scans {
+        margin-top: 40px;
+    }
+    
+    .scan-item {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        gap: 15px;
+    }
+    
+    .scan-item:last-child {
+        border-bottom: none;
+    }
+    
+    .scan-item img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    
+    .scan-details {
+        flex: 1;
+    }
+    
+    .scan-name {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .scan-time {
+        font-size: 13px;
+        color: #7f8c8d;
+    }
+    
+    .status-icon {
+        font-size: 20px;
+    }
+    
+    .icon-checked {
+        color: #28a745;
+    }
+    
+    .no-scan {
+        text-align: center;
+        padding: 40px 20px;
+        color: #7f8c8d;
+    }
+    
+    .no-scan i {
+        font-size: 50px;
+        margin-bottom: 20px;
+        color: #dee2e6;
+    }
+    
+    .instructions {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 30px;
+        border-left: 4px solid #4a6491;
+    }
+    
+    .instructions h3 {
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+    
+    .instructions ol {
+        padding-left: 20px;
+        line-height: 1.8;
+        color: #555;
+    }
+    
+    .instructions li {
+        margin-bottom: 10px;
+    }
+    
+    @media (max-width: 900px) {
+        .main-content {
+            flex-direction: column;
+        }
+        
+        .results-section {
+            width: 100%;
+        }
+        
+        header {
+            flex-direction: column;
+            gap: 20px;
+        }
+    }

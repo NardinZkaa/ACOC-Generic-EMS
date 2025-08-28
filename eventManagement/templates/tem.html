@@ -1,0 +1,258 @@
+\\\{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Attendees Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{% static 'css/eventAttendees.css' %}">
+
+</head>
+<body>
+    {% block content %}
+    <div class="container">
+
+        <div class="controls-row">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" placeholder="Search attendees by name, email or company...">
+            </div>
+        </div>
+        <div class="controls-row">
+            <div class="action-buttons">
+    <button type="button" id="addAttendeeBtn" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#attendeeModal">
+    Add Attendee
+    </button>
+
+                <button class="btn btn-outline">
+                    <i class="fas fa-file-export"></i> Export to CSV
+                </button>
+                <button class="btn btn-outline">
+                    <i class="fas fa-print"></i> Print List
+                </button>
+            </div>
+        </div>
+
+        <table class="attendees-table">
+            <thead>
+                <tr>
+                    <th>Attendee</th>
+                    <th>Job Title</th>
+                    <th>Phone Number</th>
+                    <th>Attendee QR code</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attendee in eventAttendee %}
+                <tr>
+                    <td>
+                        <div class="attendee-info">
+                            <div>
+                                <div class="attendee-name">{{ attendee.eventAttendee.attendeeName }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><div class="attendee-company">{{ attendee.eventAttendee.attendeeJob }}</div></td>
+                    <td>{{ attendee.eventAttendee.attendeePhoneNumber }}</td>
+                    <td><img src="{{ attendee.attendeeQrCodeImage.url }}" alt="QR Code" class="qr-code-img"></td>
+                    <td class="action-cell">
+                        <div class="icon-btn view-btn" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="icon-btn message-btn" title="Send Message">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="icon-btn delete-btn" title="Remove">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="pagination">
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">4</div>
+            <div class="page-btn">5</div>
+            <div class="page-btn">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+        <br>
+        <br>
+        <br>
+    </div>
+
+    <!-- Add Attendee Modal -->
+    <div id="attendeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Add New Attendee</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="addAttendeeForm" method="post" action="{% url 'add-event-attendee' event.id %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <!-- Form fields will be added later -->
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-modal btn-cancel" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-modal btn-save">
+                        <i class="fas fa-save"></i> Add Attendee
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endblock %}
+
+    <script>
+        // Initialize chart (Note: no chart canvas element exists in template)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modal functionality
+            const modal = document.getElementById('attendeeModal');
+            const addBtn = document.getElementById('addAttendeeBtn');
+            const closeBtn = document.querySelector('.close');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const form = document.getElementById('addAttendeeForm');
+
+            // Debug logging
+            console.log('Modal element:', modal);
+            console.log('Add button:', addBtn);
+
+            // Open modal
+            addBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Button clicked!');
+                
+                // Force display with multiple methods
+                modal.style.cssText = 'display: block !important; position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; height: 100% !important; background-color: rgba(0, 0, 0, 0.5) !important; z-index: 9999 !important;';
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                
+                console.log('Modal should be visible now');
+                console.log('Modal computed style:', window.getComputedStyle(modal).display);
+            });
+
+            // Close modal functions
+            function closeModal() {
+                console.log('Closing modal');
+                modal.style.cssText = 'display: none !important;';
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+                if (form) form.reset();
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeModal);
+            }
+            
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', closeModal);
+            }
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && (modal.style.display === 'block' || modal.classList.contains('show'))) {
+                    closeModal();
+                }
+            });
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    const rows = document.querySelectorAll('.attendees-table tbody tr');
+                    
+                    rows.forEach(row => {
+                        const nameEl = row.querySelector('.attendee-name');
+                        const companyEl = row.querySelector('.attendee-company');
+                        const phoneEl = row.querySelector('td:nth-child(3)');
+                        
+                        if (nameEl && companyEl && phoneEl) {
+                            const name = nameEl.textContent.toLowerCase();
+                            const company = companyEl.textContent.toLowerCase();
+                            const phone = phoneEl.textContent.toLowerCase();
+                            
+                            if (name.includes(searchTerm) || company.includes(searchTerm) || phone.includes(searchTerm)) {
+                                row.style.display = '';
+                            } else {
+                                row.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            }
+            
+            // Pagination
+            const pageButtons = document.querySelectorAll('.page-btn');
+            pageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (!this.querySelector('i')) { // Don't activate arrow buttons
+                        pageButtons.forEach(btn => btn.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            // Action buttons
+            const viewButtons = document.querySelectorAll('.view-btn');
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const nameEl = row.querySelector('.attendee-name');
+                    if (nameEl) {
+                        const name = nameEl.textContent;
+                        alert(`View details for ${name}`);
+                    }
+                });
+            });
+            
+            const messageButtons = document.querySelectorAll('.message-btn');
+            messageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const nameEl = row.querySelector('.attendee-name');
+                    if (nameEl) {
+                        const name = nameEl.textContent;
+                        alert(`Send message to ${name}`);
+                    }
+                });
+            });
+            
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('tr');
+                    const nameEl = row.querySelector('.attendee-name');
+                    if (nameEl) {
+                        const name = nameEl.textContent;
+                        
+                        if (confirm(`Are you sure you want to remove ${name} from the event?`)) {
+                            row.style.opacity = '0.5';
+                            setTimeout(() => {
+                                row.remove();
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

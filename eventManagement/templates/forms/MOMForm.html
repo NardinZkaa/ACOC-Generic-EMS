@@ -1,0 +1,280 @@
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Minutes Form with Item Conclusions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/mom.css' %}">
+</head>
+<body>
+    
+
+            <div class="logo">
+                <i class="fas fa-file-alt"></i>
+                <h1>Meeting Minutes Form</h1>
+            </div>
+
+
+        <div class="form-container">
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Meeting Information
+                </h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="meetingSubject">Meeting Subject *</label>
+                        <input type="text" id="meetingSubject" placeholder="Enter meeting subject" required>
+                    </div>
+                </div>          
+            </div>
+            
+
+            
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-list-ol"></i>
+                    Agenda Items with Conclusions
+                </h2>
+                
+                <div class="agenda-container" id="agendaContainer">
+                    <div class="agenda-item">
+                        <div class="agenda-header">
+                            <input type="text" class="agenda-title" placeholder="Agenda Item Title" value="Project Timeline Review">
+                            <div class="agenda-actions">
+                                <button class="icon-btn">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="icon-btn remove-agenda-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="agenda-body">
+                            <div class="agenda-discussion">
+                                <h3><i class="fas fa-comments"></i> Discussion Points</h3>
+                                <textarea placeholder="Record discussion points for this agenda item">Reviewed current project timeline. Identified potential delays in phase 3. Discussed mitigation strategies.</textarea>
+                            </div>
+                            <div class="agenda-conclusion">
+                                <h3><i class="fas fa-check-circle"></i> Conclusion</h3>
+                                <textarea placeholder="Record conclusion for this agenda item">Agreed to allocate additional resources to phase 3. New deadline set for June 30. Team leads to provide progress reports bi-weekly.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="agenda-item">
+                        <div class="agenda-header">
+                            <input type="text" class="agenda-title" placeholder="Agenda Item Title" value="Budget Allocation">
+                            <div class="agenda-actions">
+                                <button class="icon-btn">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="icon-btn remove-agenda-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="agenda-body">
+                            <div class="agenda-discussion">
+                                <h3><i class="fas fa-comments"></i> Discussion Points</h3>
+                                <textarea placeholder="Record discussion points for this agenda item">Discussed Q3 budget requirements. Marketing requested additional funds for new campaign. IT department needs budget for infrastructure upgrades.</textarea>
+                            </div>
+                            <div class="agenda-conclusion">
+                                <h3><i class="fas fa-check-circle"></i> Conclusion</h3>
+                                <textarea placeholder="Record conclusion for this agenda item">Approved additional $15K for marketing campaign. IT infrastructure budget increased by 10%. Finance to reallocate funds from travel budget.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="add-item-btn" id="addAgendaItemBtn">
+                    <i class="fas fa-plus"></i> Add Agenda Item
+                </button>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-check-circle"></i>
+                    Overall Meeting Conclusion
+                </h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="meetingConclusion">Meeting Conclusion *</label>
+                        <textarea id="meetingConclusion" placeholder="Summarize the overall meeting outcomes, key decisions, and next steps" required>The meeting was productive with clear decisions made on project timelines and budget allocations. All action items have owners and deadlines. Next meeting scheduled for two weeks to review progress.</textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nextMeetingDate">Next Meeting Date</label>
+                        <input type="date" id="nextMeetingDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nextMeetingAgenda">Next Meeting Agenda Focus</label>
+                        <input type="text" id="nextMeetingAgenda" placeholder="Main topic for next meeting" value="Progress review on timeline and budget">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button type="button" class="btn btn-outline">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+                <button type="button" class="btn btn-outline" id="clearFormBtn">
+                    <i class="fas fa-times"></i> Clear Form
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Minutes
+                </button>
+            </div>
+        </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date to today
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('meetingDate').value = formattedDate;
+            
+            // Calculate next meeting date (2 weeks from today)
+            const nextMeetingDate = new Date();
+            nextMeetingDate.setDate(nextMeetingDate.getDate() + 14);
+            const nextFormattedDate = nextMeetingDate.toISOString().split('T')[0];
+            document.getElementById('nextMeetingDate').value = nextFormattedDate;
+            
+            // Add attendee functionality
+            const addAttendeeBtn = document.getElementById('addAttendeeBtn');
+            const attendeeNameInput = document.getElementById('attendeeName');
+            const attendeesList = document.getElementById('attendeesList');
+            
+            addAttendeeBtn.addEventListener('click', function() {
+                const attendeeName = attendeeNameInput.value.trim();
+                if (attendeeName) {
+                    const attendeeTag = document.createElement('div');
+                    attendeeTag.className = 'attendee-tag';
+                    attendeeTag.innerHTML = `
+                        ${attendeeName}
+                        <i class="fas fa-times" onclick="this.parentElement.remove()"></i>
+                    `;
+                    attendeesList.appendChild(attendeeTag);
+                    attendeeNameInput.value = '';
+                }
+            });
+            
+            // Add agenda item functionality
+            const addAgendaItemBtn = document.getElementById('addAgendaItemBtn');
+            const agendaContainer = document.getElementById('agendaContainer');
+            
+            addAgendaItemBtn.addEventListener('click', function() {
+                const agendaItem = document.createElement('div');
+                agendaItem.className = 'agenda-item';
+                agendaItem.innerHTML = `
+                    <div class="agenda-header">
+                        <input type="text" class="agenda-title" placeholder="Agenda Item Title">
+                        <div class="agenda-actions">
+                            <button class="icon-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="icon-btn remove-agenda-btn">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="agenda-body">
+                        <div class="agenda-discussion">
+                            <h3><i class="fas fa-comments"></i> Discussion Points</h3>
+                            <textarea placeholder="Record discussion points for this agenda item"></textarea>
+                        </div>
+                        <div class="agenda-conclusion">
+                            <h3><i class="fas fa-check-circle"></i> Conclusion</h3>
+                            <textarea placeholder="Record conclusion for this agenda item"></textarea>
+                        </div>
+                    </div>
+                `;
+                agendaContainer.appendChild(agendaItem);
+                
+                // Add event listener to the remove button
+                const removeBtn = agendaItem.querySelector('.remove-agenda-btn');
+                removeBtn.addEventListener('click', function() {
+                    agendaItem.remove();
+                });
+            });
+            
+            // Add event listeners to existing remove buttons
+            const removeButtons = document.querySelectorAll('.remove-agenda-btn');
+            removeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.agenda-item').remove();
+                });
+            });
+            
+            // Form submission
+            const form = document.querySelector('.form-container');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Basic validation
+                const meetingSubject = document.getElementById('meetingSubject').value;
+                const meetingConclusion = document.getElementById('meetingConclusion').value;
+                
+                if (!meetingSubject || !meetingConclusion) {
+                    alert('Please fill in all required fields (marked with *)');
+                    return;
+                }
+                
+                // Check if at least one agenda item exists
+                const agendaItems = document.querySelectorAll('.agenda-item');
+                if (agendaItems.length === 0) {
+                    alert('Please add at least one agenda item');
+                    return;
+                }
+                
+                // In a real application, this would save the data
+                alert('Meeting minutes with individual conclusions saved successfully!');
+            });
+            
+            // Clear form button
+            const clearBtn = document.getElementById('clearFormBtn');
+            clearBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to clear the form? All data will be lost.')) {
+                    // Reset form inputs
+                    document.getElementById('meetingSubject').value = '';
+                    document.getElementById('meetingDate').value = formattedDate;
+                    document.getElementById('meetingTime').value = '';
+                    document.getElementById('meetingLocation').value = '';
+                    document.getElementById('meetingType').value = '';
+                    document.getElementById('meetingChair').value = '';
+                    document.getElementById('meetingConclusion').value = '';
+                    document.getElementById('nextMeetingDate').value = nextFormattedDate;
+                    document.getElementById('nextMeetingAgenda').value = '';
+                    
+                    // Clear attendees
+                    attendeesList.innerHTML = '';
+                    
+                    // Clear agenda items
+                    agendaContainer.innerHTML = '';
+                    
+                    // Add one empty agenda item
+                    addAgendaItemBtn.click();
+                }
+            });
+            
+            // Add sample attendees
+            const sampleAttendees = ['John Smith', 'Emily Johnson', 'Michael Chen', 'Sarah Williams'];
+            sampleAttendees.forEach(attendee => {
+                const attendeeTag = document.createElement('div');
+                attendeeTag.className = 'attendee-tag';
+                attendeeTag.innerHTML = `
+                    ${attendee}
+                    <i class="fas fa-times" onclick="this.parentElement.remove()"></i>
+                `;
+                attendeesList.appendChild(attendeeTag);
+            });
+        });
+    </script>
+</body>
+</html>

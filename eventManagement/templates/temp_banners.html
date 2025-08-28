@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Minutes Form with Item Conclusions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo i {
+            font-size: 36px;
+            color: #FFD700;
+        }
+        
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .header-content p {
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 18px;
+        }
+        
+        .form-container {
+            padding: 35px;
+        }
+        
+        .form-section {
+            margin-bottom: 35px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e4edf9;
+        }
+        
+        .section-title i {
+            color: #4a6491;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e4edf9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #4a6491;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(74, 100, 145, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .attendees-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .attendee-tag {
+            background: #e4edf9;
+            color: #4a6491;
+            padding: 10px 18px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .attendee-tag i {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .attendee-tag i:hover {
+            color: #e74c3c;
+        }
+        
+        .agenda-container {
+            margin-top: 25px;
+        }
+        
+        .agenda-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #4a6491;
+        }
+        
+        .agenda-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .agenda-title {
+            font-size: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .agenda-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .agenda-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .agenda-discussion, .agenda-conclusion {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .agenda-discussion h3, .agenda-conclusion h3 {
+            color: #4a6491;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+        }
+        
+        .agenda-discussion textarea, .agenda-conclusion textarea {
+            width: 100%;
+            min-height: 150px;
+            border: 1px solid #e4edf9;
+            border-radius: 6px;
+            padding: 15px;
+            resize: vertical;
+            font-size: 15px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 16px 35px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #4a6491, #2c3e50);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4a6491;
+            color: #4a6491;
+        }
+        
+        .btn-outline:hover {
+            background: #f0f4f8;
+            transform: translateY(-3px);
+        }
+        
+        .add-item-btn {
+            background: #e4edf9;
+            color: #4a6491;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .add-item-btn:hover {
+            background: #d5e3f6;
+            transform: translateY(-2px);
+        }
+        
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #e4edf9;
+            color: #4a6491;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .icon-btn:hover {
+            background: #4a6491;
+            color: white;
+        }
+        
+        .meeting-conclusion {
+            background: #f0f4f8;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        .meeting-conclusion h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+        }
+        
+        @media (max-width: 900px) {
+            .agenda-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .agenda-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .agenda-actions {
+                align-self: flex-end;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            header {
+                padding: 25px;
+            }
+            
+            .logo h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-file-alt"></i>
+                <h1>Meeting Minutes Form</h1>
+            </div>
+            <div class="header-content">
+                <p>Document meeting discussions with individual conclusions for each agenda item</p>
+            </div>
+        </header>
+        
+        <div class="form-container">
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Meeting Information
+                </h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="meetingSubject">Meeting Subject *</label>
+                        <input type="text" id="meetingSubject" placeholder="Enter meeting subject" required>
+                    </div>
+                </div>          
+            </div>
+            
+
+            
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-list-ol"></i>
+                    Agenda Items with Conclusions
+                </h2>
+                
+                <div class="agenda-container" id="agendaContainer">
+                    <div class="agenda-item">
+                        <div class="agenda-header">
+                            <input type="text" class="agenda-title" placeholder="Agenda Item Title" value="Project Timeline Review">
+                            <div class="agenda-actions">
+                                <button class="icon-btn">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="icon-btn remove-agenda-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="agenda-body">
+                            <div class="agenda-discussion">
+                                <h3><i class="fas fa-comments"></i> Discussion Points</h3>
+                                <textarea placeholder="Record discussion points for this agenda item">Reviewed current project timeline. Identified potential delays in phase 3. Discussed mitigation strategies.</textarea>
+                            </div>
+                            <div class="agenda-conclusion">
+                                <h3><i class="fas fa-check-circle"></i> Conclusion</h3>
+                                <textarea placeholder="Record conclusion for this agenda item">Agreed to allocate additional resources to phase 3. New deadline set for June 30. Team leads to provide progress reports bi-weekly.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="agenda-item">
+                        <div class="agenda-header">
+                            <input type="text" class="agenda-title" placeholder="Agenda Item Title" value="Budget Allocation">
+                            <div class="agenda-actions">
+                                <button class="icon-btn">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="icon-btn remove-agenda-btn">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="agenda-body">
+                            <div class="agenda-discussion">
+                                <h3><i class="fas fa-comments"></i> Discussion Points</h3>
+                                <textarea placeholder="Record discussion points for this agenda item">Discussed Q3 budget requirements. Marketing requested additional funds for new campaign. IT department needs budget for infrastructure upgrades.</textarea>
+                            </div>
+                            <div class="agenda-conclusion">
+                                <h3><i class="fas fa-check-circle"></i> Conclusion</h3>
+                                <textarea placeholder="Record conclusion for this agenda item">Approved additional $15K for marketing campaign. IT infrastructure budget increased by 10%. Finance to reallocate funds from travel budget.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="add-item-btn" id="addAgendaItemBtn">
+                    <i class="fas fa-plus"></i> Add Agenda Item
+                </button>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title">
+                    <i class="fas fa-check-circle"></i>
+                    Overall Meeting Conclusion
+                </h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="meetingConclusion">Meeting Conclusion *</label>
+                        <textarea id="meetingConclusion" placeholder="Summarize the overall meeting outcomes, key decisions, and next steps" required>The meeting was productive with clear decisions made on project timelines and budget allocations. All action items have owners and deadlines. Next meeting scheduled for two weeks to review progress.</textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nextMeetingDate">Next Meeting Date</label>
+                        <input type="date" id="nextMeetingDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nextMeetingAgenda">Next Meeting Agenda Focus</label>
+                        <input type="text" id="nextMeetingAgenda" placeholder="Main topic for next meeting" value="Progress review on timeline and budget">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button type="button" class="btn btn-outline">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+                <button type="button" class="btn btn-outline" id="clearFormBtn">
+                    <i class="fas fa-times"></i> Clear Form
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Minutes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date to today
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('meetingDate').value = formattedDate;
+            
+            // Calculate next meeting date (2 weeks from today)
+            const nextMeetingDate = new Date();
+            nextMeetingDate.setDate(nextMeetingDate.getDate() + 14);
+            const nextFormattedDate = nextMeetingDate.toISOString().split('T')[0];
+            document.getElementById('nextMeetingDate').value = nextFormattedDate;
+            
+            // Add attendee functionality
+            const addAttendeeBtn = document.getElementById('addAttendeeBtn');
+            const attendeeNameInput = document.getElementById('attendeeName');
+            const attendeesList = document.getElementById('attendeesList');
+            
+            addAttendeeBtn.addEventListener('click', function() {
+                const attendeeName = attendeeNameInput.value.trim();
+                if (attendeeName) {
+                    const attendeeTag = document.createElement('div');
+                    attendeeTag.className = 'attendee-tag';
+                    attendeeTag.innerHTML = `
+                        ${attendeeName}
+                        <i class="fas fa-times" onclick="this.parentElement.remove()"></i>
+                    `;
+                    attendeesList.appendChild(attendeeTag);
+                    attendeeNameInput.value = '';
+                }
+            });
+            
+            // Add agenda item functionality
+            const addAgendaItemBtn = document.getElementById('addAgendaItemBtn');
+            const agendaContainer = document.getElementById('agendaContainer');
+            
+            addAgendaItemBtn.addEventListener('click', function() {
+                const agendaItem = document.createElement('div');
+                agendaItem.className = 'agenda-item';
+                agendaItem.innerHTML = `
+                    <div class="agenda-header">
+                        <input type="text" class="agenda-title" placeholder="Agenda Item Title">
+                        <div class="agenda-actions">
+                            <button class="icon-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="icon-btn remove-agenda-btn">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="agenda-body">
+                        <div class="agenda-discussion">
+                            <h3><i class="fas fa-comments"></i> Discussion Points</h3>
+                            <textarea placeholder="Record discussion points for this agenda item"></textarea>
+                        </div>
+                        <div class="agenda-conclusion">
+                            <h3><i class="fas fa-check-circle"></i> Conclusion</h3>
+                            <textarea placeholder="Record conclusion for this agenda item"></textarea>
+                        </div>
+                    </div>
+                `;
+                agendaContainer.appendChild(agendaItem);
+                
+                // Add event listener to the remove button
+                const removeBtn = agendaItem.querySelector('.remove-agenda-btn');
+                removeBtn.addEventListener('click', function() {
+                    agendaItem.remove();
+                });
+            });
+            
+            // Add event listeners to existing remove buttons
+            const removeButtons = document.querySelectorAll('.remove-agenda-btn');
+            removeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.agenda-item').remove();
+                });
+            });
+            
+            // Form submission
+            const form = document.querySelector('.form-container');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Basic validation
+                const meetingSubject = document.getElementById('meetingSubject').value;
+                const meetingConclusion = document.getElementById('meetingConclusion').value;
+                
+                if (!meetingSubject || !meetingConclusion) {
+                    alert('Please fill in all required fields (marked with *)');
+                    return;
+                }
+                
+                // Check if at least one agenda item exists
+                const agendaItems = document.querySelectorAll('.agenda-item');
+                if (agendaItems.length === 0) {
+                    alert('Please add at least one agenda item');
+                    return;
+                }
+                
+                // In a real application, this would save the data
+                alert('Meeting minutes with individual conclusions saved successfully!');
+            });
+            
+            // Clear form button
+            const clearBtn = document.getElementById('clearFormBtn');
+            clearBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to clear the form? All data will be lost.')) {
+                    // Reset form inputs
+                    document.getElementById('meetingSubject').value = '';
+                    document.getElementById('meetingDate').value = formattedDate;
+                    document.getElementById('meetingTime').value = '';
+                    document.getElementById('meetingLocation').value = '';
+                    document.getElementById('meetingType').value = '';
+                    document.getElementById('meetingChair').value = '';
+                    document.getElementById('meetingConclusion').value = '';
+                    document.getElementById('nextMeetingDate').value = nextFormattedDate;
+                    document.getElementById('nextMeetingAgenda').value = '';
+                    
+                    // Clear attendees
+                    attendeesList.innerHTML = '';
+                    
+                    // Clear agenda items
+                    agendaContainer.innerHTML = '';
+                    
+                    // Add one empty agenda item
+                    addAgendaItemBtn.click();
+                }
+            });
+            
+            // Add sample attendees
+            const sampleAttendees = ['John Smith', 'Emily Johnson', 'Michael Chen', 'Sarah Williams'];
+            sampleAttendees.forEach(attendee => {
+                const attendeeTag = document.createElement('div');
+                attendeeTag.className = 'attendee-tag';
+                attendeeTag.innerHTML = `
+                    ${attendee}
+                    <i class="fas fa-times" onclick="this.parentElement.remove()"></i>
+                `;
+                attendeesList.appendChild(attendeeTag);
+            });
+        });
+    </script>
+</body>
+</html>

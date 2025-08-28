@@ -1,0 +1,293 @@
+{% extends  'base.html' %}
+{% load static %}
+
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Analytics Dashboard | DeepSeek Integration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{% static 'css/report.css'  %}">    
+</head>
+<body>
+    <div class="container">
+            <br>
+            <br>
+            <div class="header-content">
+
+
+                <form method="POST" action="{% url 'report' %}">
+                    <!-- event selector -->
+                    <div class="event-selector">
+                        <i class="fas fa-calendar-alt"></i>
+                        <select id="eventSelect" name="eventSelect">
+                            <option value="all" selected disabled>Select an event...</option>
+                            {% for event in events %}
+                                <option value="{{ event.eventName }}">{{ event.eventName }}</option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                </form>
+
+            </div>
+            <br>
+            <br>
+            
+
+ 
+        
+        <div class="stats-grid">
+            <div class="stat-card attendance">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-value">{{total_attendees}}</div>
+                <div class="stat-label">Total Attendance</div>
+            </div>
+            
+            
+            <div class="stat-card tickets">
+                <div class="stat-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="stat-value">{{attendees}}</div>
+                <div class="stat-label">Tickets/Attendees Invited</div>
+            </div>
+
+        </div>
+        
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-chart-bar"></i> Attendance Analytics</h2>
+                    <div class="card-actions">
+                        <button class="action-btn"><i class="fas fa-sync-alt"></i></button>
+                        <button class="action-btn"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-money-bill-wave"></i> Revenue Breakdown</h2>
+                    <div class="card-actions">
+                        <button class="action-btn"><i class="fas fa-sync-alt"></i></button>
+                        <button class="action-btn"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card full-width">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-user-friends"></i> Attendee Demographics</h2>
+                    <div class="card-actions">
+                        <button class="action-btn"><i class="fas fa-sync-alt"></i></button>
+                        <button class="action-btn"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="demographicsChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ai-insights">
+            <div class="ai-header">
+                <i class="fas fa-robot"></i>
+                <h2>AI Insights & Recommendations</h2>
+            </div>
+            
+            <div class="insights-container">
+                <div class="insight-card">
+                    <h3 class="insight-title"><i class="fas fa-lightbulb"></i> Engagement Analysis</h3>
+                    <div class="insight-content">
+                        <p>Session attendance peaked during morning keynotes but dropped by 15% in post-lunch sessions. The "Future of AI" workshop had 92% attendance retention, well above the event average of 76%.</p>
+                        <p class="recommendation">Recommendation: Schedule high-interest topics in post-lunch slots and consider shorter, more interactive sessions.</p>
+                    </div>
+                </div>
+                
+                <div class="insight-card">
+                    <h3 class="insight-title"><i class="fas fa-money-bill-wave"></i> Revenue Opportunities</h3>
+                    <div class="insight-content">
+                        <p>VIP ticket holders spent 3.2x more on premium add-ons compared to standard ticket holders. The partner exhibition hall generated 28% of total revenue with a 45% participant engagement rate.</p>
+                        <p class="recommendation">Recommendation: Expand VIP offerings and increase exhibition space by 20% for next event.</p>
+                    </div>
+                </div>
+                
+                <div class="insight-card">
+                    <h3 class="insight-title"><i class="fas fa-calendar-check"></i> Attendance Predictions</h3>
+                    <div class="insight-content">
+                        <p>Based on current trends and registration patterns, next quarter's leadership conference is predicted to achieve 12% higher attendance. Early bird registrations are 23% above expectations.</p>
+                        <p class="recommendation">Recommendation: Increase venue capacity by 15% and adjust catering orders accordingly.</p>
+                    </div>
+                </div>
+                
+                <div class="insight-card">
+                    <h3 class="insight-title"><i class="fas fa-bullseye"></i> Marketing Performance</h3>
+                    <div class="insight-content">
+                        <p>LinkedIn campaigns generated the highest quality leads with 38% conversion rate, while Instagram drove the most registrations (42% of total). Email marketing had 22% open rate and 5% conversion.</p>
+                        <p class="recommendation">Recommendation: Reallocate 20% of budget from Facebook to LinkedIn campaigns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <br>
+    <br>
+
+    <script>
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Attendance Chart
+            const attendanceCtx = document.getElementById('attendanceChart').getContext('2d');
+            const attendanceChart = new Chart(attendanceCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Day 1', 'Day 2', 'Day 3'],
+                    datasets: [{
+                        label: 'Attendees',
+                        data: [420, 810, 640],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            const revenueChart = new Chart(revenueCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['VIP Tickets', 'Premium Tickets', 'Standard Tickets', 'Sponsorships'],
+                    datasets: [{
+                        data: [18500, 12400, 7800, 4060],
+                        backgroundColor: [
+                            '#3498db',
+                            '#2ecc71',
+                            '#e67e22',
+                            '#9b59b6'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+            
+            // Demographics Chart
+            const demographicsCtx = document.getElementById('demographicsChart').getContext('2d');
+            const demographicsChart = new Chart(demographicsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['IT & Technology', 'Marketing', 'Executive', 'Sales', 'Operations'],
+                    datasets: [{
+                        label: 'Attendees by Industry',
+                        data: [420, 350, 210, 180, 88],
+                        backgroundColor: '#4a6491',
+                        borderWidth: 0,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Date filter functionality
+            const dateButtons = document.querySelectorAll('.date-btn');
+            dateButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    dateButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // In a real app, this would filter the data based on the selected timeframe
+                    document.querySelectorAll('.stat-value')[0].textContent = Math.floor(Math.random() * 2000 + 800);
+                    document.querySelectorAll('.stat-value')[1].textContent = '$' + (Math.floor(Math.random() * 50000 + 20000)).toLocaleString();
+                });
+            });
+            
+            // Event selector functionality
+            const eventSelect = document.getElementById('eventSelect');
+            eventSelect.addEventListener('change', function() {
+                const selectedEvent = this.value;
+                if (selectedEvent) {
+                    // Show loading state
+                    const cards = document.querySelectorAll('.card');
+                    cards.forEach(card => {
+                        card.style.opacity = '0.7';
+                    });
+                    
+                    // Simulate data loading
+                    setTimeout(() => {
+                        cards.forEach(card => {
+                            card.style.opacity = '1';
+                        });
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+{% endblock %}

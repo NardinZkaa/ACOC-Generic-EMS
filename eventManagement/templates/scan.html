@@ -1,0 +1,448 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventScan - QR Code Scanner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .scanner-section {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4a6491;
+        }
+        
+        .scanner-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .scanner-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #4a6491, #2c3e50);
+            color: white;
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4a6491;
+            color: #4a6491;
+        }
+        
+        .btn-outline:hover {
+            background: #f0f4f8;
+        }
+        
+        .results-section {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .recent-scans {
+            margin-top: 40px;
+        }
+        
+        .scan-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+        
+        .scan-item:last-child {
+            border-bottom: none;
+        }
+        
+        .scan-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .scan-details {
+            flex: 1;
+        }
+        
+        .scan-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .scan-time {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+        
+        .status-icon {
+            font-size: 20px;
+        }
+        
+        .icon-checked {
+            color: #28a745;
+        }
+        
+        .no-scan {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+        
+        .no-scan i {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: #dee2e6;
+        }
+
+        /* Custom styles for Html5QrcodeScanner buttons */
+        #reader__dashboard_section {
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 20px !important;
+            padding: 20px 0 !important;
+            flex-wrap: nowrap !important;
+        }
+
+        #reader__dashboard_section > * {
+            display: inline-block !important;
+            margin: 0 10px !important;
+        }
+
+        #reader__dashboard_section button {
+            padding: 15px 30px !important;
+            border-radius: 50px !important;
+            border: none !important;
+            font-size: 18px !important;
+            font-weight: 600 !important;
+            cursor: pointer !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            transition: all 0.3s !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            flex: none !important;
+            min-width: 160px !important;
+            white-space: nowrap !important;
+        }
+
+        #reader__dashboard_section button:first-child {
+            background: linear-gradient(to right, #4a6491, #2c3e50) !important;
+            color: white !important;
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3) !important;
+        }
+
+        #reader__dashboard_section button:first-child:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 8px 20px rgba(44, 62, 80, 0.4) !important;
+        }
+
+        #reader__dashboard_section button:not(:first-child) {
+            background: transparent !important;
+            border: 2px solid #4a6491 !important;
+            color: #4a6491 !important;
+        }
+
+        #reader__dashboard_section button:not(:first-child):hover {
+            background: #f0f4f8 !important;
+        }
+
+        /* Style the camera selection dropdown */
+        #reader__camera_selection {
+            margin: 20px 0 !important;
+        }
+
+        #reader__camera_selection select {
+            padding: 12px 20px !important;
+            border-radius: 30px !important;
+            border: 2px solid #4a6491 !important;
+            background: white !important;
+            font-size: 16px !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+            color: #2c3e50 !important;
+            outline: none !important;
+        }
+
+        /* Style the scan region */
+        #reader__scan_region {
+            border-radius: 15px !important;
+            overflow: hidden !important;
+        }
+
+        #reader__scan_region video {
+            border-radius: 15px !important;
+        }
+
+        /* Hide the file selection section if not needed */
+        #reader__filescan_input {
+            display: none !important;
+        }
+
+        #reader__header_message {
+            text-align: center !important;
+            padding: 15px !important;
+            color: #2c3e50 !important;
+            font-weight: 500 !important;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .results-section {
+                width: 100%;
+            }
+        }
+
+        /* Ensure buttons stay horizontal even on smaller screens */
+        @media (max-width: 600px) {
+            #reader__dashboard_section button {
+                min-width: 140px !important;
+                padding: 12px 20px !important;
+                font-size: 16px !important;
+            }
+        }
+
+        @media (max-width: 400px) {
+            #reader__dashboard_section {
+                gap: 10px !important;
+            }
+            
+            #reader__dashboard_section button {
+                min-width: 120px !important;
+                padding: 10px 15px !important;
+                font-size: 14px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+   
+    <div class="main-content">
+        <div class="scanner-section">
+            <h2 class="section-title">Attendee Check-In Scanner</h2>
+            
+            <div class="scanner-container">
+                <div id="reader"></div>
+                <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+            </div>
+        </div>
+        
+        <div class="results-section">
+            <h2 class="section-title">Scan Results</h2>
+            
+            <div id="attendeeResult">
+                <div class="no-scan">
+                    <i class="fas fa-user-clock"></i>
+                    <h3>No QR Code Scanned Yet</h3>
+                    <p>Scan an attendee's QR code to view their details</p>
+                </div>
+            </div>
+            
+            <div class="recent-scans">
+                <h3 style="margin-bottom: 15px; color: #2c3e50;">Recent Check-Ins</h3>
+                <div id="recentScans">
+                    <div class="scan-item">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Attendee">
+                        <div class="scan-details">
+                            <div class="scan-name">Michael Rodriguez</div>
+                            <div class="scan-time">2 minutes ago</div>
+                        </div>
+                        <div class="status-icon icon-checked">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="scan-item">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Attendee">
+                        <div class="scan-details">
+                            <div class="scan-name">Sarah Williams</div>
+                            <div class="scan-time">8 minutes ago</div>
+                        </div>
+                        <div class="status-icon icon-checked">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="scan-item">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Attendee">
+                        <div class="scan-details">
+                            <div class="scan-name">James Wilson</div>
+                            <div class="scan-time">15 minutes ago</div>
+                        </div>
+                        <div class="status-icon icon-checked">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function onScanSuccess(qrCodeMessage){
+            fetch(`scan-qr/?qr_data=${encodeURIComponent(qrCodeMessage)}`)
+            .then(response => response.json())
+            .then(
+                data => {
+                    document.getElementById('result').innerText = data.message;
+                });
+        }
+
+        function onScanError(errorMessage) {
+            // console.log
+        }
+
+        let html5QrcodeScanner = new Html5QrcodeScanner(
+            "reader", { 
+                fps: 10, 
+                qrbox: 250,
+                // Additional configuration for better styling
+                experimentalFeatures: {
+                    useBarCodeDetectorIfSupported: true
+                },
+                rememberLastUsedCamera: true
+            }
+        );
+        
+        html5QrcodeScanner.render(onScanSuccess, onScanError);
+
+        // Additional JavaScript to add icons to buttons after they're created
+        setTimeout(() => {
+            // Force horizontal layout
+            const dashboardSection = document.getElementById('reader__dashboard_section');
+            if (dashboardSection) {
+                dashboardSection.style.display = 'flex';
+                dashboardSection.style.flexDirection = 'row';
+                dashboardSection.style.justifyContent = 'center';
+                dashboardSection.style.alignItems = 'center';
+                dashboardSection.style.gap = '20px';
+                dashboardSection.style.flexWrap = 'nowrap';
+            }
+
+            const buttons = document.querySelectorAll('#reader__dashboard_section button');
+            if (buttons.length > 0) {
+                buttons.forEach(button => {
+                    button.style.display = 'inline-flex';
+                    button.style.margin = '0 10px';
+                    button.style.flex = 'none';
+                    button.style.whiteSpace = 'nowrap';
+                });
+
+                // Add icon to start button
+                if (buttons[0] && buttons[0].textContent.toLowerCase().includes('start')) {
+                    buttons[0].innerHTML = '<i class="fas fa-play"></i> ' + buttons[0].textContent;
+                }
+                // Add icon to stop button
+                if (buttons[1] && buttons[1].textContent.toLowerCase().includes('stop')) {
+                    buttons[1].innerHTML = '<i class="fas fa-stop"></i> ' + buttons[1].textContent;
+                }
+            }
+        }, 1000);
+
+        // Monitor for dynamic changes and reapply horizontal layout
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'childList') {
+                    const dashboardSection = document.getElementById('reader__dashboard_section');
+                    if (dashboardSection) {
+                        dashboardSection.style.display = 'flex';
+                        dashboardSection.style.flexDirection = 'row';
+                        dashboardSection.style.justifyContent = 'center';
+                        dashboardSection.style.alignItems = 'center';
+                        dashboardSection.style.gap = '20px';
+                        dashboardSection.style.flexWrap = 'nowrap';
+
+                        const buttons = dashboardSection.querySelectorAll('button');
+                        buttons.forEach(button => {
+                            button.style.display = 'inline-flex';
+                            button.style.margin = '0 10px';
+                            button.style.flex = 'none';
+                        });
+                    }
+                }
+            });
+        });
+
+        // Start observing
+        setTimeout(() => {
+            const targetNode = document.getElementById('reader');
+            if (targetNode) {
+                observer.observe(targetNode, { childList: true, subtree: true });
+            }
+        }, 500);
+    </script>
+
+</body>
+</html>
